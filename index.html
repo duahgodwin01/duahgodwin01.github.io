@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Godwin Gyamfi Duah — Data, ML & Research</title>
+<meta name="description" content="Godwin Gyamfi Duah — Computer Science graduate student working across machine learning, data science, and applied research.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%2314232E'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='58' fill='%232F6F62' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Godwin Gyamfi Duah — Data, Machine Learning &amp; Research">
+<meta property="og:description" content="Computer Science graduate student working across machine learning, data science, and applied research.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1A2B35;
+    --paper: #FFFEFC;
+    --teal: #2F6F62;
+    --amber: #C97A2B;
+    --slate: #5E6E75;
+    --line: #DCE2E1;
+    --paper-tint: #F8F7F3;
+    --max: 880px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  /* ---------- HERO ---------- */
+
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 254, 252, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .site-nav .nav-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .site-nav .nav-links {
+    display: flex;
+    gap: 26px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+  }
+
+  .site-nav .nav-links a {
+    color: var(--slate);
+    letter-spacing: 0.02em;
+  }
+  .site-nav .nav-links a:hover { color: var(--teal); text-decoration: none; }
+
+  @media (max-width: 640px) {
+    .site-nav .nav-links { display: none; }
+  }
+
+  .hero {
+    padding: 108px 0 72px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    background:
+      radial-gradient(ellipse 70% 60% at 15% 0%, rgba(47, 111, 98, 0.06), transparent),
+      radial-gradient(ellipse 55% 50% at 100% 20%, rgba(201, 122, 43, 0.05), transparent);
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 64px);
+    letter-spacing: -0.015em;
+  }
+
+  .hero .role {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    color: var(--slate);
+    margin-top: 14px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero .lede {
+    max-width: 58ch;
+    margin-top: 22px;
+    font-size: 17px;
+    color: #3A4750;
+  }
+
+  .links-row {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+  }
+
+  .links-row a {
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2px;
+  }
+  .links-row a:hover { color: var(--teal); border-color: var(--teal); text-decoration: none; }
+
+  /* ---------- SECTIONS ---------- */
+
+  section { padding: 76px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
+  section:last-of-type { border-bottom: none; }
+
+  .section-head { margin-bottom: 36px; }
+  .section-head h2 { font-size: 32px; letter-spacing: -0.01em; }
+
+  /* ---------- ABOUT ---------- */
+
+  .about-body { max-width: 62ch; font-size: 16px; color: #3A4750; }
+  .about-body p + p { margin-top: 16px; }
+
+  .competencies {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px 32px;
+  }
+
+  .comp-group h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .comp-group ul { margin: 0; padding: 0; list-style: none; }
+  .comp-group li {
+    font-size: 14.5px;
+    color: var(--ink);
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .comp-group li:last-child { border-bottom: none; }
+
+  /* ---------- EXPERIENCE ---------- */
+
+  .job { display: grid; grid-template-columns: 150px 1fr; gap: 8px 28px; }
+  .job + .job { margin-top: 40px; }
+
+  .job-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--slate);
+    line-height: 1.6;
+  }
+
+  .job-role { font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .job-org { color: var(--teal); font-weight: 500; margin-bottom: 12px; display: block; }
+
+  .job ul { margin: 0; padding-left: 18px; }
+  .job li { margin-bottom: 8px; color: #3A4750; font-size: 15px; }
+
+  .leadership {
+    margin-top: 44px;
+    padding-top: 32px;
+    border-top: 1px dashed var(--line);
+  }
+
+  @media (max-width: 620px) {
+    .job { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- EDUCATION (timeline) ---------- */
+
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 5px; top: 6px; bottom: 6px;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .tl-item { position: relative; padding-bottom: 34px; }
+  .tl-item:last-child { padding-bottom: 0; }
+
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -28px; top: 5px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 4px rgba(47, 111, 98, 0.12);
+  }
+
+  .tl-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--slate);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .tl-item h3 { font-size: 17px; font-weight: 600; font-family: 'IBM Plex Sans', sans-serif; }
+  .tl-item .tl-sub { color: var(--slate); font-size: 14px; margin-top: 2px; }
+
+  /* ---------- PUBLICATION STRIP ---------- */
+
+  .pub-strip {
+    background: var(--paper-tint);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--amber);
+    padding: 26px 28px;
+    margin-top: 36px;
+    border-radius: 6px;
+  }
+  .pub-strip .eyebrow { color: var(--amber); margin-bottom: 8px; }
+  .pub-strip p { margin: 0; font-size: 15px; color: #3A4750; }
+  .pub-strip .cite { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--slate); margin-top: 10px; }
+
+  /* ---------- PROJECTS ---------- */
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    border: 1px solid var(--line);
+    padding: 28px 26px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card:hover { border-color: var(--teal); box-shadow: 0 4px 18px rgba(20, 35, 46, 0.06); }
+
+  .card .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 10px;
+  }
+
+  .card h3 { font-size: 18px; margin-bottom: 10px; }
+  .card p { font-size: 14.5px; color: #3A4750; margin: 0 0 16px; flex-grow: 1; }
+
+  .card .stack {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--slate);
+    margin-bottom: 16px;
+  }
+
+  .card .card-link {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    border-bottom: 1px solid var(--ink);
+    align-self: flex-start;
+    padding-bottom: 1px;
+  }
+  .card .card-link:hover { color: var(--teal); border-color: var(--teal); text-decoration: none; }
+
+  /* ---------- CONTACT ---------- */
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 36px;
+    margin-top: 24px;
+  }
+
+  .contact-row a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .contact-row a:hover { color: var(--teal); }
+
+  footer {
+    padding: 32px 0 60px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--slate);
+  }
+
+  /* ---------- REVEAL ---------- */
+
+  .reveal { opacity: 0; transition: opacity 0.4s ease; }
+  .reveal.is-visible { opacity: 1; }
+
+  @media print {
+    .site-nav { display: none; }
+    body { font-size: 12px; }
+    .hero { padding: 20px 0 30px; }
+    section { padding: 24px 0; page-break-inside: avoid; }
+    .card { box-shadow: none; break-inside: avoid; }
+    .card:hover { box-shadow: none; }
+    a { color: var(--ink); text-decoration: underline; }
+    .reveal { opacity: 1 !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <span class="nav-name">Godwin Duah</span>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#research">Interests</a>
+      <a href="#experience">Research Exp.</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <span class="eyebrow">Godwin Gyamfi Duah</span>
+  <h1>Data, Machine Learning &amp; Research</h1>
+  <div class="role">Computer Science Graduate Student · Pursuing a PhD in AI, Data Science &amp; Related Fields</div>
+  <p class="lede">I started out managing clinical records by hand in an orthopaedic hospital, and that experience shaped how I think about data: most of the interesting problems live in the gaps, missing values, imbalanced classes, data that can't leave its source, or shouldn't. My work spans machine learning, data science, and the security and privacy questions that come with working on real data. Healthcare has been my proving ground so far, not the boundary of what I want to work on.</p>
+
+  <div class="links-row">
+    <a href="mailto:duahgodwingyamfi@gmail.com">Email</a>
+    <a href="https://github.com/duahgodwin01" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/godwin-gyamfi-duah-554516270/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://scholar.google.com/citations?hl=en&user=RZoizHYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="wrap reveal" id="about">
+    <div class="section-head">
+      <span class="eyebrow">About</span>
+      <h2>From messy records to research questions</h2>
+    </div>
+    <div class="about-body">
+      <p>My path into computer science didn't start with code. It started with spreadsheets of surgical outcomes, thousands of records that had to be clean and consistent before anyone could learn anything true from them. That habit, making sure data earns your trust before you draw a conclusion from it, is what carried me from healthcare records into machine learning and data science more broadly, and it's the instinct behind everything I build now: finding the unglamorous middle of a project where a messy dataset stops hiding things and a result becomes something someone can actually act on.</p>
+    </div>
+
+    <div class="competencies">
+      <div class="comp-group">
+        <h3>Data &amp; Analytics</h3>
+        <ul>
+          <li>ETL workflows</li>
+          <li>Data cleaning &amp; validation</li>
+          <li>Statistical analysis</li>
+          <li>Machine learning</li>
+          <li>Trend identification</li>
+        </ul>
+      </div>
+      <div class="comp-group">
+        <h3>Programming &amp; Tools</h3>
+        <ul>
+          <li>Python, R, SQL</li>
+          <li>PySpark, Pandas</li>
+          <li>Power BI, Excel</li>
+          <li>Google Colab, REDCap</li>
+        </ul>
+      </div>
+      <div class="comp-group">
+        <h3>Cybersecurity &amp; Compliance</h3>
+        <ul>
+          <li>Risk assessment (NIST, CSET)</li>
+          <li>HIPAA / IRB protocols</li>
+          <li>Security frameworks</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal" id="research">
+    <div class="section-head">
+      <span class="eyebrow">Research Interests</span>
+      <h2>What I want to work on next</h2>
+    </div>
+    <div class="competencies">
+      <div class="comp-group">
+        <h3>Machine Learning &amp; AI</h3>
+        <ul>
+          <li>Classification under class imbalance</li>
+          <li>Trustworthy &amp; interpretable AI</li>
+          <li>Large language models &amp; NLP</li>
+          <li>Uncertainty quantification &amp; calibration</li>
+          <li>Applied ML on messy, real world data</li>
+        </ul>
+      </div>
+      <div class="comp-group">
+        <h3>Data Science &amp; Analytics</h3>
+        <ul>
+          <li>Large scale data pipelines</li>
+          <li>Statistical analysis</li>
+          <li>Data quality &amp; missingness</li>
+        </ul>
+      </div>
+      <div class="comp-group">
+        <h3>Privacy &amp; Distributed Learning</h3>
+        <ul>
+          <li>Federated learning</li>
+          <li>Privacy-preserving machine learning</li>
+          <li>Training on data that can't be centralized</li>
+        </ul>
+      </div>
+      <div class="comp-group">
+        <h3>Security</h3>
+        <ul>
+          <li>AI &amp; ML system security</li>
+          <li>Risk assessment (NIST, CSET)</li>
+          <li>Compliance frameworks (HIPAA, IRB)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal" id="experience">
+    <div class="section-head">
+      <span class="eyebrow">Research Experience</span>
+      <h2>FOCOS Orthopaedic Hospital</h2>
+    </div>
+
+    <div class="job">
+      <div class="job-meta">Oct 2022 – Aug 2023<br>Accra, Ghana</div>
+      <div>
+        <div class="job-role">Research Assistant</div>
+        <span class="job-org">FOCOS Orthopaedic Hospital</span>
+        <ul>
+          <li>Built and maintained data collection and validation processes for 3,000+ surgical records under HIPAA and IRB protocols, keeping data clean and audit ready for outcome analysis.</li>
+          <li>Automated parts of data prep and reporting with Python and Excel after mapping clinical workflows and finding the slow points.</li>
+          <li>Analyzed surgical outcomes for performance trends and presented findings directly to clinical supervisors.</li>
+          <li>Led root cause investigations into data quality issues and put lasting fixes in place.</li>
+          <li>Coordinated daily with clinical staff to keep data priorities and deliverables on track.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="leadership job">
+      <div class="job-meta">
+        <span class="eyebrow" style="margin-bottom:2px;">Leadership</span>
+        Oct 2024 – Aug 2025<br>Portland, OR
+      </div>
+      <div>
+        <div class="job-role">Student Senator</div>
+        <span class="job-org">Portland Community College</span>
+        <ul>
+          <li>Represented 20,000+ students in institutional policy and funding discussions, and helped lead campus engagement initiatives.</li>
+          <li>Built the habit of advocating clearly in rooms full of stakeholders with different priorities.</li>
+        </ul>
+        <p class="tl-sub" style="margin-top:14px;">Phi Theta Kappa Honor Society (Alumni) · Oregon NASA Space Grant Consortium · International Youth Fellowship</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal" id="education">
+    <div class="section-head">
+      <span class="eyebrow">Education</span>
+      <h2>Timeline</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-date">Aug 2025 – Present</span>
+        <h3>M.S. Computer Science, Cybersecurity Concentration (In Progress)</h3>
+        <div class="tl-sub">Harrisburg University of Science &amp; Technology</div>
+        <div class="tl-sub">Relevant coursework: Big Data Architecture, Data Mining, Data Structures &amp; Algorithms, Computing Systems</div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">May 2024 – Aug 2025</span>
+        <h3>Post-Baccalaureate, Computer Science</h3>
+        <div class="tl-sub">Portland Community College</div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">Aug 2018 – Jun 2023</span>
+        <h3>B.A. Statistics &amp; Mathematics</h3>
+        <div class="tl-sub">University of Ghana, Legon</div>
+      </div>
+    </div>
+
+    <div class="pub-strip">
+      <span class="eyebrow">Peer-Reviewed Publication</span>
+      <p>Co-authored a study applying machine learning to predict under-five anaemia in Tanzania, comparing five models on demographic survey data and translating the results into findings a broad public health audience could use.</p>
+      <p class="cite">Duah, H., Owusu, D., Duah, G., &amp; Shidende, P. (2026). The performance of machine learning algorithms in predicting under-five anaemia in Tanzania. <em>Discover Public Health, 23</em>, 80. <a href="https://link.springer.com/article/10.1186/s12982-026-01423-1" target="_blank" rel="noopener">doi.org/10.1186/s12982-026-01423-1</a></p>
+    </div>
+  </section>
+
+  <section class="wrap reveal" id="projects">
+    <div class="section-head">
+      <span class="eyebrow">ML Projects</span>
+      <h2>Selected Work</h2>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="card">
+        <span class="tag">Healthcare · Classification</span>
+        <h3>Breast Cancer Prediction</h3>
+        <p>Classifying tumors as benign or malignant using classical ML, with recall deliberately prioritized over accuracy to reflect the real clinical cost of a missed diagnosis.</p>
+        <div class="stack">Python · Scikit-learn · Matplotlib</div>
+        <a class="card-link" href="https://github.com/duahgodwin01/Breast-Cancer-ML-prediction-" target="_blank" rel="noopener">View repository →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">Healthcare · Class Imbalance</span>
+        <h3>Genetic Disorder Prediction</h3>
+        <p>Predicting disorder inheritance category under severe class imbalance and heavy missingness. Symptom presentation outranked genetic history as the strongest predictor, reversing our own hypothesis.</p>
+        <div class="stack">Python · Scikit-learn · XGBoost · SMOTE</div>
+        <a class="card-link" href="https://github.com/duahgodwin01/Genetic-Disorder-ML-Prediction" target="_blank" rel="noopener">View repository →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">E-commerce · NLP</span>
+        <h3>Amazon Review Analytics</h3>
+        <p>End-to-end ETL pipeline on a 1M+ record Amazon Electronics dataset, with Spark SQL analysis and VADER sentiment analysis validated at roughly 85% alignment with star ratings.</p>
+        <div class="stack">Spark SQL · Power BI · VADER NLP</div>
+        <a class="card-link" href="https://github.com/duahgodwin01/Amazon-Review-Analytics" target="_blank" rel="noopener">View repository →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">Healthcare · Published</span>
+        <h3>Anemia Prediction</h3>
+        <p>Comparing five ML models on large-scale demographic survey data to predict under-five anaemia, published in a peer-reviewed public health journal.</p>
+        <div class="stack">Python · Scikit-learn · R</div>
+        <a class="card-link" href="https://link.springer.com/article/10.1186/s12982-026-01423-1" target="_blank" rel="noopener">Read publication →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="wrap reveal" id="contact">
+    <div class="section-head">
+      <span class="eyebrow">Contact</span>
+      <h2>Let's talk</h2>
+    </div>
+    <p class="about-body">Open to conversations about research, collaboration, or anything data and machine learning related.</p>
+    <div class="contact-row">
+      <a href="mailto:duahgodwingyamfi@gmail.com">duahgodwingyamfi@gmail.com</a>
+      <a href="https://github.com/duahgodwin01" target="_blank" rel="noopener">github.com/duahgodwin01</a>
+      <a href="https://www.linkedin.com/in/godwin-gyamfi-duah-554516270/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://scholar.google.com/citations?hl=en&user=RZoizHYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  Godwin Gyamfi Duah
+</footer>
+
+<script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const items = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(i => io.observe(i));
+  } else {
+    document.querySelectorAll('.reveal').forEach(i => i.classList.add('is-visible'));
+  }
+</script>
+
+</body>
+</html>
